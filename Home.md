@@ -1,6 +1,6 @@
 # The High-Quality Data Modelling Framework
 
-Wouldn’t it be good if human and machines could interpret data consistently, with no ambiguity?
+Wouldn’t it be good if humans and machines could interpret data consistently, with no ambiguity?
 
 It doesn't take long to realise that this isn't what we typically experience with data and data-based systems today. Even simple things that we take for granted when expressed digitally (names, dates, phone numbers and so on) aren’t represented or interpreted consistently by humans and machines. Most digital information that we interact with daily is only meaningful to humans (websites, corporate documents, CAD drawings, spreadsheets, etc). It can take a huge amount of (largely human) effort to keep track of some apparently simple records about things that we care about and the more involved these records become the harder it is to find, associate and use them. This is despite a significant amount of computational power at our collective disposal. What has led to this apparent mis-match?
 
