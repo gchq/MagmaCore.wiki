@@ -9,84 +9,84 @@ The code below shows the instantiation of two HQDM Java objects that are involve
 ```java
 // Person B Whole Life Object
 final Event e1 = dataObjectSvc.event("1991-02-18T00:00:00", possibleWorld, dataObjectSvc.USER_BASE);
-final Person personB1 = new PersonImpl.Builder(new IRI(dataObjectSvc.USER_BASE, dataObjectSvc.uid())
+final Person arthurDent = new PersonImpl.Builder(new IRI(dataObjectSvc.USER_BASE, dataObjectSvc.uid())
         .member_Of_Kind(kindOfPerson)
         .natural_Role_M(personRole)
         .part_Of_Possible_World_M(possibleWorld)
         .beginning(e1)
         .build();
-personB1.addStringValue(HQDM.ENTITY_NAME, "PersonB1_Bob");
+arthurDent.addStringValue(HQDM.ENTITY_NAME, "ARTHUR_DENT");
 objectDB.create(e1);
-objectDB.create(personB1);
+objectDB.create(arthurDent);
 ```
 
-Firstly, the two Java objects that are in the example above have names that match the equivalent entity from the HQDM data model; Event and Person. There is a Java class for every entity in the HQDM data model\*\*. Secondly, the Event object is created using a data object service class that hides the builder pattern for the creation of the Event object e1 but the builder pattern, based on a fluent interface to the class, for the creation of object `personB1` is shown on lines 3-8. Some characteristics of the HQDM object builder pattern are worth noting:
+Firstly, the two Java objects that are in the example above have names that match the equivalent entity from the HQDM data model; Event and Person. There is a Java class for every entity in the HQDM data model\*\*. Secondly, the Event object is created using a data object service class that hides the builder pattern for the creation of the Event object e1 but the builder pattern, based on a fluent interface to the class, for the creation of object `arthurDent` is shown on lines 3-8. Some characteristics of the HQDM object builder pattern are worth noting:
 
 - The Builder method is passed the IRI for the object's identity; comprising an IRI base (commonly set to that of a dataset) and a value part that is a uuid. The IRIs are a powerful feature of the RDF Linked Data Specifications.
 - Some Builder methods are then chained to allow the object's membership and relationship with other required objects to be committed (those objects have to exist already and are passed as required with each method that requires it - in an application these can be queried directly from a database but in this example they are already objects created locally). This chain of methods must include mandatory relationships that are specified in HQDM - a runtime exception will be called if they are not created. This enforces cardinalities in the TLDM. The Event object `e1` that represents the start of the whole-life existence of "Person B" is passed to the Builder using the .beginning() method. These methods all have names that closely match those specified in HQDM as published\*. We shall ignore the role of these dependencies until the Worked Example section but some of the relationship names can be seen in the top level diagrams on this page.
 - The build() method is then called at the end of the chain.
 
-After initial creation of other objects on which this instance of the `hqdm:Person` object depends, the `personB1` object can be added. In this case the entity name `PersonB1_Bob` name string is added. This is a terrible short-cut that is best avoided in general applications (it is an exercise for the reader to consider what happens if `PersonB1_Bob` has one or more other name(s), or changes their name). Of course, there is a solution to the challenge of things having multiple names, or name changes, and that is the `sign` & `representation_by_sign` association pattern in HQDM. An example of this may be introduced in a future version of this documentation. Contact the authors if you want an introduction to it before it is added to this wiki.
+After initial creation of other objects on which this instance of the `hqdm:Person` object depends, the `arthurDent` object can be added. In this case the entity name `ARTHUR_DENT` name string is added. This is a terrible short-cut that is best avoided in general applications (it is an exercise for the reader to consider what happens if `ARTHUR_DENT` has one or more other name(s), or changes their name). Of course, there is a solution to the challenge of things having multiple names, or name changes, and that is the `sign` & `representation_by_sign` association pattern in HQDM. An example of this may be introduced in a future version of this documentation. Contact the authors if you want an introduction to it before it is added to this wiki.
 
 A summary of the Java object created using the Java class Person.java from the snippet above is provided below:
 
 ```java
-HQDMObject{getIri=http://www.semanticweb.org/magma-core/ontologies/user#e5cdb431-86b1-4b66-a8a4-df409e5b2b2c
+HQDMObject{getIri=https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#e5cdb431-86b1-4b66-a8a4-df409e5b2b2c
     values=
-        key: http://www.semanticweb.org/magma-core/ontologies/hqdm#part_of_possible_world,
-            values: [http://www.semanticweb.org/magma-core/ontologies/user#3f2eee08-b2b2-4228-82e1-321eaf36c0f4 ]
-        key: http://www.semanticweb.org/magma-core/ontologies/hqdm#beginning,
-            values: [http://www.semanticweb.org/magma-core/ontologies/user#4e4fa379-62fd-482a-9efd-366d0dc59f95 ]
-        key: http://www.semanticweb.org/magma-core/ontologies/hqdm#natural_role,
-            values: [http://www.semanticweb.org/magma-core/ontologies/rdl#7f6f8696-3868-4132-8795-f01904ea5fb1 ]
+        key: https://hqdmtop.github.io/hqdm#part_of_possible_world,
+            values: [https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#3f2eee08-b2b2-4228-82e1-321eaf36c0f4 ]
+        key: https://hqdmtop.github.io/hqdm#beginning,
+            values: [https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#4e4fa379-62fd-482a-9efd-366d0dc59f95 ]
+        key: https://hqdmtop.github.io/hqdm#natural_role,
+            values: [https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide-rdl#7f6f8696-3868-4132-8795-f01904ea5fb1 ]
         key: http://www.w3.org/1999/02/22-rdf-syntax-ns#type,
-            values: [http://www.semanticweb.org/magma-core/ontologies/hqdm#person ]
-        key: http://www.semanticweb.org/magma-core/ontologies/hqdm#data_EntityName,
-            values: [PersonB1_Bob ]
-        key: http://www.semanticweb.org/magma-core/ontologies/hqdm#member_of_kind,
-            values: [http://www.semanticweb.org/magma-core/ontologies/rdl#74c9e8bd-89df-4f7f-ae5d-0104f79ae6e9 ]
-        key: http://www.semanticweb.org/magma-core/ontologies/universe/class_name,
+            values: [https://hqdmtop.github.io/hqdm#person ]
+        key: https://hqdmtop.github.io/hqdm#data_EntityName,
+            values: [ARTHUR_DENT ]
+        key: https://hqdmtop.github.io/hqdm#member_of_kind,
+            values: [https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide-rdl#74c9e8bd-89df-4f7f-ae5d-0104f79ae6e9 ]
+        key: https://magma-core.gchq.gov.uk/ontologies/universe/class_name,
             values: [uk.gov.gchq.hqdm.model.impl.PersonImpl]
 }
 ```
 
 The root object (from which all the HQDM objects inherit) is HqdmObject. All the HqdmObject properties are based around IRIs that are mappable directly to RDF Triples. The IRI for each object is the primary property for that object (accessible by calling .getIri()). The IRIs are composed of a Base part and a locally unique (relative) value part, see [here][2] for details. The remaining object properties are stored in a key-value hashMap that holds the RDF-compatible object properties, with the keys being the RDF predicate IRI. Each predicate can have multiple entries if the cardinality for that predicate allows. A number of methods allow search, reading and writing of these predicates (including case-insensitive search).
 
-From the key-value list for the HqdmObject representing personB1 there are predicate entries for all of the builder methods called when creating the object. For predicates that refer to other instances of HqdmObject the IRI reference to that object is used, obtained by passing that object to the builder method. An extra predicate is also held for the HqdmObject for `personB1` that contains a reference to the Java class that specifies the object characteristics based on the HQDM model blueprint. This creates a binding between the set of predicates and the HQDM entity that specifies its required properties.
+From the key-value list for the HqdmObject representing arthurDent there are predicate entries for all of the builder methods called when creating the object. For predicates that refer to other instances of HqdmObject the IRI reference to that object is used, obtained by passing that object to the builder method. An extra predicate is also held for the HqdmObject for `arthurDent` that contains a reference to the Java class that specifies the object characteristics based on the HQDM model blueprint. This creates a binding between the set of predicates and the HQDM entity that specifies its required properties.
 
-The representation of the RDF triples (in [turtle][3] format) for the HqdmObject `personB1` is shown below:
+The representation of the RDF triples (in [turtle][3] format) for the HqdmObject `arthurDent` is shown below:
 
 ```xml
-<http://www.semanticweb.org/magma-core/ontologies/user#e5cdb431-86b1-4b66-a8a4-df409e5b2b2c>
-        a       <http://www.semanticweb.org/magma-core/ontologies/hqdm#person> ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#beginning>
-                <http://www.semanticweb.org/magma-core/ontologies/user#4e4fa379-62fd-482a-9efd-366d0dc59f95> ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#data_EntityName>
-                "PersonB1_Bob" ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#member_of_kind>
-                <http://www.semanticweb.org/magma-core/ontologies/rdl#74c9e8bd-89df-4f7f-ae5d-0104f79ae6e9> ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#natural_role>
-                <http://www.semanticweb.org/magma-core/ontologies/rdl#7f6f8696-3868-4132-8795-f01904ea5fb1> ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#part_of_possible_world>
-                <http://www.semanticweb.org/magma-core/ontologies/user#3f2eee08-b2b2-4228-82e1-321eaf36c0f4> ;
-        <http://www.semanticweb.org/magma-core/ontologies/universe/class_name>
+<https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#e5cdb431-86b1-4b66-a8a4-df409e5b2b2c>
+        a       <https://hqdmtop.github.io/hqdm#person> ;
+        <https://hqdmtop.github.io/hqdm#beginning>
+                <https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#4e4fa379-62fd-482a-9efd-366d0dc59f95> ;
+        <https://hqdmtop.github.io/hqdm#data_EntityName>
+                "ARTHUR_DENT" ;
+        <https://hqdmtop.github.io/hqdm#member_of_kind>
+                <https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide-rdl#74c9e8bd-89df-4f7f-ae5d-0104f79ae6e9> ;
+        <https://hqdmtop.github.io/hqdm#natural_role>
+                <https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide-rdl#7f6f8696-3868-4132-8795-f01904ea5fb1> ;
+        <https://hqdmtop.github.io/hqdm#part_of_possible_world>
+                <https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#3f2eee08-b2b2-4228-82e1-321eaf36c0f4> ;
+        <https://magma-core.gchq.gov.uk/ontologies/universe/class_name>
                 "uk.gov.gchq.hqdm.model.impl.PersonImpl"
 ```
 
-The IRI for the identity of that object is the RDF subject for all the predicates that were listed in the HqdmObject's predicate hashMap. The first predicate `a` is a turtle abbreviation for `rdf:type`, meaning that this object is an instance of a RDFS Class that is `hqdm:person`. This is exactly what we created when we built the HqdmObject in the first place. All the predicates match those stored for the HqdmObject for `personB1`.
+The IRI for the identity of that object is the RDF subject for all the predicates that were listed in the HqdmObject's predicate hashMap. The first predicate `a` is a turtle abbreviation for `rdf:type`, meaning that this object is an instance of a RDFS Class that is `hqdm:person`. This is exactly what we created when we built the HqdmObject in the first place. All the predicates match those stored for the HqdmObject for `arthurDent`.
 
 This illustrates the 'complete' match between the HqdmObject in the example Java code and the RDF triples that are stored in a suitable triplestore. The Java object can be re-created by reading the predicates from the triplestore. If implemented strictly (as intended) there should be complete consistency between the representation (and handling) of objects in application code and the storage of those objects in a triplestore. The objectDB.create() method writes the object to a compatible database.
 
 For completeness the HqdmObject that represents the Event (an instant in time) that has a record of that instant as an XML date time string as the object's EntityName is shown in turtle below:
 
 ```xml
-<http://www.semanticweb.org/magma-core/ontologies/user#4e4fa379-62fd-482a-9efd-366d0dc59f95>
-        a       <http://www.semanticweb.org/magma-core/ontologies/hqdm#point_in_time> ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#data_EntityName>
+<https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#4e4fa379-62fd-482a-9efd-366d0dc59f95>
+        a       <https://hqdmtop.github.io/hqdm#point_in_time> ;
+        <https://hqdmtop.github.io/hqdm#data_EntityName>
                 "1991-02-18T00:00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> ;
-        <http://www.semanticweb.org/magma-core/ontologies/hqdm#part_of_possible_world>
-                <http://www.semanticweb.org/magma-core/ontologies/user#3f2eee08-b2b2-4228-82e1-321eaf36c0f4> ;
-        <http://www.semanticweb.org/magma-core/ontologies/universe/class_name>
+        <https://hqdmtop.github.io/hqdm#part_of_possible_world>
+                <https://magma-core.gchq.gov.uk/ontologies/hitchhikers-guide#3f2eee08-b2b2-4228-82e1-321eaf36c0f4> ;
+        <https://magma-core.gchq.gov.uk/ontologies/universe/class_name>
                 "uk.gov.gchq.hqdm.model.impl.PointInTimeImpl" .
 ```
 
